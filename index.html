@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movie Browser</title>
+    <script
+      src="https://kit.fontawesome.com/6f0c7f5689.js"
+      crossorigin="anonymous"
+    ></script>
+    <script src="./scripts.js" defer></script>
+    <link rel="stylesheet" href="./styles.css" />
+    <style></style>
+  </head>
+  <body>
+    <!-- Splash Screen Overlay -->
+    <div id="splash-screen">
+      <div class="iris"></div>
+    </div>
+
+    <!-- section: header -->
+    <section id="header">
+      <!-- nav -->
+      <div class="nav__container">
+        <div class="nav">
+          <div class="logo__container">
+            <i class="fa-solid fa-photo-film"></i>
+          </div>
+          <div class="links">
+              <a href="#" onclick="navigateTo('home')"
+                ><i class="fa-regular fa-house"></i>Home</a
+              >
+              <a href="#" onclick="navigateTo('search')"
+                ><i class="fa-solid fa-magnifying-glass"></i>Search</a
+              >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- section: main -->
+    <section id="main" class="view">
+      <div class="featured">        
+        <div class="featured-main-item">
+          <div class="featured-main-item__container">
+            <div class="main-item__scroll--left" onclick="rotateList('main', 'left')">
+              <i class="fa-solid fa-caret-left"></i>
+            </div>
+
+             <div id="featured-main__content">
+              <div class="featured-main-item__img--wrapper" onclick="openDetailPage('')">
+                <img
+                  src="./assets/movie.jpg"
+                  alt=""
+                  class="featured-main-item__img"
+                />
+                <div class="featured-main-item__description">
+                  <div class="featured-main-item__title">main item title</div>
+                  <div class="featured-main-item__year">main item year</div>
+                </div>
+              </div>
+             </div>
+
+            <div class="main-item__scroll--right" onclick="rotateList('main', 'right')">
+              <i class="fa-solid fa-caret-right"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Movie Poster: https://m.media-amazon.com/images/M/MV5BZGRiMDE1NTMtMThmZS00YjE4LWI1ODQtNjRkZGZlOTg2MGE1XkEyXkFqcGc@._V1_SX400.jpg -->
+
+      <!-- featured-item__list -->
+      <div class="item__list">
+        <!-- scroll--left -->
+        <div class="list__scroll--left" onclick="rotateList('featured', 'left')">
+          <i class="fa-solid fa-caret-left"></i>
+        </div>
+
+        <div class="item__list--viewport">
+          <div id="featured__item--list" class="item__list--container">
+            <!-- item -->
+            <div class="item">
+                <div class="item__img--wrapper">
+                  <img
+                    src="./assets/movie.jpg"
+                    alt=""
+                    class="item__img"
+                  />
+                </div>
+                <div class="item__title">title</div>
+                <div class="item__year">year</div>
+            </div>
+          </div>  
+        </div>
+
+        <!-- scroll-right -->
+        <div class="list__scroll--right" onclick="rotateList('featured', 'right')">
+          <i class="fa-solid fa-caret-right"></i>
+        </div>
+      </div>
+
+      <!-- end of section -->
+    </section>
+
+    <!-- section: search -->
+    <section id="search" class="view">
+      <!-- search__main -->
+      <div class="search__main">
+        <div class="search__input--wrapper">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <input type="text" id="searchInput" placeholder="Search Movies..." />
+        </div>
+      </div>
+
+      <!-- search__content -->
+      <div class="search__content">
+        <div class="category-menu__list">
+          <div class="category-menu" onclick="navigateTo('search')">
+            Recommended
+          </div>
+          <div class="category-menu" onclick="navigateTo('search', 'comedy')">
+            Comedy
+          </div>
+          <div class="category-menu" onclick="navigateTo('search', 'action')">
+            Action
+          </div>
+          <div class="category-menu" onclick="navigateTo('search', 'drama')">Drama</div>
+          <div class="category-menu" onclick="navigateTo('search', 'sports')">
+            Sports
+          </div>
+          <div class="category-menu" onclick="navigateTo('search', 'history')">
+            History
+          </div>
+          <div class="category-menu" onclick="navigateTo('search', 'science')">
+            Science
+          </div>
+        </div>
+
+        <!-- category__container -->
+        <div class="category__container">
+
+          <!-- section: category-default -->
+          <section id="category-default" class="view">
+
+            <!-- category-trending -->
+            <div class="category-trending">
+              <div class="category__title--wrapper">
+                <div class="category__title">Trending</div>
+              </div>
+
+              <!-- trending-item__list -->
+              <div class="item__list">
+                  <!-- scroll--left -->
+                  <div class="list__scroll--left" onclick="rotateList('trending', 'left')">
+                    <i class="fa-solid fa-caret-left"></i>
+                  </div>
+
+                  <!-- item__list--viewport -->
+                  <div class="item__list--viewport">
+                    <div id="trending__item--list"  class="item__list--container">
+                      <!-- item -->
+                      <div class="item">
+                        <div class="item--container">
+                          <div class="item__img--wrapper">
+                            <img
+                              src="./assets/movie.jpg"
+                              alt=""
+                              class="item__img"
+                            />
+                          </div>
+                          <div class="item__title">title</div>
+                          <div class="item__rating">year</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- scroll-right -->
+                  <div class="list__scroll--right" onclick="rotateList('trending', 'right')">
+                    <i class="fa-solid fa-caret-right"></i>
+                  </div>
+              </div>
+            </div>
+
+            <!-- category-popular -->
+            <div class="category-popular">
+              <div class="category__title--wrapper">
+                <div class="category__title">Popular</div>
+              </div>
+
+              <!-- popular-item__list -->
+              <div class="item__list">
+
+                <!-- scroll--left -->
+                <div class="list__scroll--left" onclick="rotateList('popular', 'left')">
+                  <i class="fa-solid fa-caret-left"></i>
+                </div>
+
+                <!-- item__list--viewport -->
+                <div class="item__list--viewport">
+                  <div id="popular__item--list" class="item__list--container">
+                    <!-- item -->
+                    <div class="item">
+                      <div class="item--container">
+                        <div class="item__img--wrapper">
+                          <img
+                            src="./assets/movie.jpg"
+                            alt=""
+                            class="item__img"
+                          />
+                        </div>
+                        <div class="item__title">title</div>
+                        <div class="item__rating">year</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- scroll-right -->
+                <div class="list__scroll--right" onclick="rotateList('popular', 'right')">
+                  <i class="fa-solid fa-caret-right"></i>
+                </div>
+              </div>
+            </div>
+
+            <!-- category-new-releases -->
+            <div class="category-new-releases">
+              <div class="category__title--wrapper">
+                <div class="category__title">New Releases</div>
+              </div>
+
+              <!-- new-releases-item__list -->
+              <div class="item__list">
+
+                <!-- scroll--left -->
+                <div class="list__scroll--left" onclick="rotateList('new-releases', 'left')">
+                  <i class="fa-solid fa-caret-left"></i>
+                </div>
+
+                <!-- item__list--viewport -->
+                <div class="item__list--viewport">
+                  <div id="new-releases__item--list" class="item__list--container">
+                    <!-- item -->
+                    <div class="item">
+                      <div class="item--container">
+                        <div class="item__img--wrapper">
+                          <img
+                            src="./assets/movie.jpg"
+                            alt=""
+                            class="item__img"
+                          />
+                        </div>
+                        <div class="item__title">title</div>
+                        <div class="item__sub-title">
+                          <div class="item__rating">year</div>
+                          <div class="item__rating">rating</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div> 
+
+                <!-- scroll-right -->
+                <div class="list__scroll--right" onclick="rotateList('new-releases', 'right')">
+                  <i class="fa-solid fa-caret-right"></i>
+                </div>
+
+              </div>
+            </div>
+          </section>
+
+          <!-- section#search-results -->
+
+          <section id="search-results" class="view">
+            <div class="search-results--wrapper">
+              <div id="search-results__title">Search Results</div>
+              <div id="search-results__list--container" class="search-results-item__list">
+                <!-- item -->
+                <div class="search-results-item">
+                  <div class="item__img--wrapper">
+                    <img src="./assets/movie.jpg" alt="" class="item__img" />
+                  </div>
+                  <div class="item__title">title</div>
+                  <div class="item__year">year</div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <!-- section: detail -->
+    <section id="detail" class="view">
+      <div class="detail__content--container>
+      <div class="detail__title--container">
+        <div class="detail__title">${movie.Title}</div>
+        <div id="detail__close" onclick="closeDetailPage()">
+          <i class="fa-solid fa-xmark"></i>
+        </div>
+      </div>
+        <div class="detail__img--wrapper">
+          <img
+            src="${movie.Poster !== "N/A" ? movie.Poster : "https://placehold.co/300x450?text=No+Poster"}"
+            alt=""
+            class="detail__img"
+          />
+        </div>
+        <div class="detail__info">
+          <!-- title -->
+          <div class="detail__content--title">${movie.Title} (${movie.Year})</div>
+
+          <!-- Genre -->
+          <div class="detail__info--row">
+            <div class="detail__content--label">Genre:</div>
+            <div class="detail__content--genre"><strong>Genre:</strong> ${movie.Genre}</div>
+          </div>  
+
+          <!-- Director -->
+          <div class="detail__info--row">
+            <div class="detail__content--label">Director:</div>
+            <div class="detail__content--director"><strong>Director:</strong> ${movie.Director}</div>
+          </div>  
+
+          <!-- Actors -->
+          <div class="detail__info--row">
+            <div class="detail__content--label">Actors:</div>
+            <div class="detail__content--cast"><strong>Cast:</strong> ${movie.Actors}</div>
+          </div>  
+
+          <!-- Plot -->
+          <div class="detail__info--row">
+            <div class="detail__content--label">Plot:</div>
+            <div class="detail__content--plot"><strong>Plot:</strong> ${movie.Plot}</div>
+          </div>  
+
+          <!-- Rating -->
+          <div class="detail__info--row">
+            <div class="detail__content--label">Rating:</div>
+            <div class="detail__content--rating"><strong>Rating:</strong> ⭐ ${movie.imdbRating}/10</div>
+          </div>  
+        </div>
+      </div>
+    </section>
+
+    <!-- section: footer -->
+    <section id="footer" class="view">
+        <div class="footer__container">
+          <div class="row">
+            <div class="footer__img--wrapper">
+              <i class="fa-solid fa-photo-film"></i>
+            </div>
+            <div class="footer__links">
+              <a href="#" onclick="navigateTo('home')"
+                ><i class="fa-regular fa-house"></i>Home</a
+              >
+              <a href="#" onclick="navigateTo('search')"
+                ><i class="fa-solid fa-magnifying-glass"></i>Search</a
+              >
+            </div>
+          </div>
+          <div class="footer__copyright--wrapper">
+            <div class="footer__copyright">Copyright &copy; 2021 Movie Browser</div>
+          </div>
+        </div>
+    </section>
+  </body>
+</html>
